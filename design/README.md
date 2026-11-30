@@ -96,3 +96,32 @@ recolor without any external files.
 - **05** — light surface, navy lockup, stacked print sheets, crop marks,
   palette swatches
 - **06** — full blue→navy gradient, white mark, oversized CTA chips
+
+---
+
+## Month posters (`src/seasonal/`, `exports/seasonal/`)
+
+**`07-hello-december`** — a month-greeting poster built from a cut-out
+typographic reference (giant word crammed edge to edge, a subject sitting in
+front of it, sticker badges, scattered doodles). Rebuilt in iCube's system
+rather than copied:
+
+| Reference cue | iCube translation |
+|---|---|
+| Photographed subject breaking the word | the **iCube mark** in navy, biting into the bottom 40% of the letters |
+| Hand-drawn confetti | technical marks — plus, spark, ring, node dot, dash, square |
+| Website in the top-right | `12 · 2026` month/year stamp (iCube has no published URL) |
+| Colour | brand blue field; ink, navy, mint only |
+| Badges | white `LET'S BUILD` sticker + mint `DEC` chip |
+| CTA | standing `SEND US A DM` pill + social row with the handle |
+
+Built at 1080×1080, 1080×1350 and 1080×1920. Regenerate with:
+
+```bash
+node scripts/month-post.mjs
+```
+
+The giant word is auto-fitted: `DECEMBER` in Poppins 800 has a measured ink
+width of **5.325 × font-size** (tracking −0.022em per gap), so the type always
+spans exactly the safe margin regardless of canvas size. To add another month,
+edit `MONTH`, `STAMP`, `PROMISE` and `MONTH_W_RATIO` at the top of the script.
